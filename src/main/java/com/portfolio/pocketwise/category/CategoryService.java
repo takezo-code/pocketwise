@@ -2,6 +2,7 @@ package com.portfolio.pocketwise.category;
 
 import com.portfolio.pocketwise.category.dto.CategoryRequest;
 import com.portfolio.pocketwise.category.dto.CategoryResponse;
+import com.portfolio.pocketwise.entry.EntryRepository;
 import com.portfolio.pocketwise.shared.exception.BusinessRuleException;
 import com.portfolio.pocketwise.shared.exception.InvalidRequestException;
 import com.portfolio.pocketwise.shared.exception.ResourceNotFoundException;
@@ -18,9 +19,11 @@ public class CategoryService {
     private static final Sort BY_NAME = Sort.by("name");
 
     private final CategoryRepository repository;
+    private final EntryRepository entryRepository;
 
-    public CategoryService(CategoryRepository repository) {
+    public CategoryService(CategoryRepository repository, EntryRepository entryRepository) {
         this.repository = repository;
+        this.entryRepository = entryRepository;
     }
 
     public List<CategoryResponse> list(CategoryType type) {
@@ -62,7 +65,12 @@ public class CategoryService {
 
     @Transactional
     public void delete(Long id) {
-        repository.delete(findEntity(id));
+        Category category = findEntity(id);
+        if (entryRepository.existsByCategoryId(id)) {
+            throw new BusinessRuleException(
+                    "Category '%s' has entries and cannot be deleted".formatted(category.getName()));
+        }
+        repository.delete(category);
     }
 
     private static void validateGroup(CategoryRequest request) {
