@@ -3,6 +3,7 @@ package com.portfolio.pocketwise.category;
 import com.portfolio.pocketwise.category.dto.CategoryRequest;
 import com.portfolio.pocketwise.category.dto.CategoryResponse;
 import com.portfolio.pocketwise.entry.EntryRepository;
+import com.portfolio.pocketwise.fixedexpense.FixedExpenseRepository;
 import com.portfolio.pocketwise.shared.exception.BusinessRuleException;
 import com.portfolio.pocketwise.shared.exception.InvalidRequestException;
 import org.junit.jupiter.api.DisplayName;
@@ -27,6 +28,9 @@ class CategoryServiceTest {
 
     @Mock
     private EntryRepository entryRepository;
+
+    @Mock
+    private FixedExpenseRepository fixedExpenseRepository;
 
     @InjectMocks
     private CategoryService service;
