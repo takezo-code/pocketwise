@@ -200,6 +200,7 @@ main[aria-busy="true"] {
     border: 1.5px solid var(--ink);
     border-radius: 999px;
     background: transparent;
+    color: var(--ink);
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
@@ -471,6 +472,7 @@ select:focus {
 
 .bill-amount {
     text-align: right;
+    font-family: var(--display);
     font-variant-numeric: tabular-nums;
 }
 
@@ -557,6 +559,7 @@ tfoot td {
     text-align: right;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
+    font-family: var(--display);
 }
 
 .row-actions {
