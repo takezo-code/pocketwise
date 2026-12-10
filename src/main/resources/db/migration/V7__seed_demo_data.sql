@@ -63,9 +63,10 @@ INSERT INTO piggy_banks (name, target_amount, target_date) VALUES
 
 WITH months AS (
     SELECT (date_trunc('month', CURRENT_DATE) - make_interval(months => offset_month))::date AS first_day
-    FROM generate_series(1, 5) AS offset_month
+    FROM generate_series(0, 5) AS offset_month
 )
 INSERT INTO piggy_bank_movements (piggy_bank_id, type, amount, date)
-SELECT p.id, 'DEPOSIT', CASE p.name WHEN 'Emergency reserve' THEN 500.00 ELSE 350.00 END, m.first_day + 6
+SELECT p.id, 'DEPOSIT', CASE p.name WHEN 'Emergency reserve' THEN 500.00 ELSE 350.00 END, m.first_day + 5
 FROM months m
-CROSS JOIN piggy_banks p;
+CROSS JOIN piggy_banks p
+WHERE m.first_day + 5 < CURRENT_DATE;
