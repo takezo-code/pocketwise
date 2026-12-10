@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -24,6 +25,17 @@ public interface EntryRepository extends JpaRepository<Entry, Long> {
                        @Param("type") CategoryType type);
 
     boolean existsByCategoryId(Long categoryId);
+
+    @Query("select coalesce(sum(e.amount), 0) from Entry e where e.category.type = :type")
+    BigDecimal sumByType(@Param("type") CategoryType type);
+
+    @Query("""
+            select coalesce(sum(e.amount), 0) from Entry e
+            where e.category.type = :type and e.date between :from and :to
+            """)
+    BigDecimal sumByTypeBetween(@Param("type") CategoryType type,
+                                @Param("from") LocalDate from,
+                                @Param("to") LocalDate to);
 
     List<Entry> findByReferenceMonthAndFixedExpenseIdIsNotNull(LocalDate referenceMonth);
 
