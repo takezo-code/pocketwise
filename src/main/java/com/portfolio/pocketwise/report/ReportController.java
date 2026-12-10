@@ -16,17 +16,19 @@ import java.time.LocalDate;
 
 @RestController
 @RequestMapping("/api/reports")
-@Tag(name = "Reports", description = "Period summary and spending by category, as JSON or CSV")
+@Tag(name = "Reports", description = "Period summary and spending by category, as JSON, CSV or PDF")
 public class ReportController {
 
     private static final MediaType TEXT_CSV = new MediaType("text", "csv", StandardCharsets.UTF_8);
 
     private final ReportService service;
     private final CsvReportWriter csvWriter;
+    private final PdfReportWriter pdfWriter;
 
-    public ReportController(ReportService service, CsvReportWriter csvWriter) {
+    public ReportController(ReportService service, CsvReportWriter csvWriter, PdfReportWriter pdfWriter) {
         this.service = service;
         this.csvWriter = csvWriter;
+        this.pdfWriter = pdfWriter;
     }
 
     @GetMapping("/summary")
@@ -42,6 +44,14 @@ public class ReportController {
                                       @RequestParam(required = false) LocalDate to) {
         PeriodSummary summary = service.summary(from, to);
         return download(csvWriter.write(summary), TEXT_CSV, fileName(summary, "csv"));
+    }
+
+    @GetMapping("/summary.pdf")
+    @Operation(summary = "Download the period summary as PDF")
+    public ResponseEntity<byte[]> pdf(@RequestParam(required = false) LocalDate from,
+                                      @RequestParam(required = false) LocalDate to) {
+        PeriodSummary summary = service.summary(from, to);
+        return download(pdfWriter.write(summary), MediaType.APPLICATION_PDF, fileName(summary, "pdf"));
     }
 
     static ResponseEntity<byte[]> download(byte[] body, MediaType type, String fileName) {

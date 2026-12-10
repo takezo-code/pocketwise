@@ -12,6 +12,9 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import tools.jackson.databind.ObjectMapper;
 
+import java.nio.charset.StandardCharsets;
+
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.hasSize;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -71,6 +74,18 @@ class ReportIntegrationTest {
                 .andExpect(header().string("Content-Disposition",
                         containsString("pocketwise-report-2096-04-01-to-2096-04-30.csv")))
                 .andExpect(content().string(containsString("Report Food,NEEDS,750.00,75")));
+    }
+
+    @Test
+    @DisplayName("downloads the summary as a PDF attachment")
+    void pdf() throws Exception {
+        byte[] pdf = mockMvc.perform(get("/api/reports/summary.pdf").param("from", "2096-04-01").param("to", "2096-04-30"))
+                .andExpect(status().isOk())
+                .andExpect(content().contentType(MediaType.APPLICATION_PDF))
+                .andExpect(header().string("Content-Disposition", containsString(".pdf")))
+                .andReturn().getResponse().getContentAsByteArray();
+
+        assertThat(new String(pdf, 0, 5, StandardCharsets.US_ASCII)).isEqualTo("%PDF-");
     }
 
     private long category(String name, String type, String group) throws Exception {
