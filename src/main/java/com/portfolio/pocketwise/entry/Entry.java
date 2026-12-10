@@ -14,6 +14,7 @@ import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.YearMonth;
 
 @Entity
 @Table(name = "entries")
@@ -36,6 +37,12 @@ public class Entry {
     @JoinColumn(name = "category_id", nullable = false)
     private Category category;
 
+    @Column(name = "fixed_expense_id")
+    private Long fixedExpenseId;
+
+    @Column(name = "reference_month")
+    private LocalDate referenceMonth;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
@@ -45,6 +52,14 @@ public class Entry {
     public Entry(String description, BigDecimal amount, LocalDate date, Category category) {
         update(description, amount, date, category);
         this.createdAt = Instant.now();
+    }
+
+    public static Entry fixedExpensePayment(String description, BigDecimal amount, LocalDate date,
+                                            Category category, Long fixedExpenseId, YearMonth month) {
+        Entry entry = new Entry(description, amount, date, category);
+        entry.fixedExpenseId = fixedExpenseId;
+        entry.referenceMonth = month.atDay(1);
+        return entry;
     }
 
     public void update(String description, BigDecimal amount, LocalDate date, Category category) {
@@ -72,5 +87,9 @@ public class Entry {
 
     public Category getCategory() {
         return category;
+    }
+
+    public Long getFixedExpenseId() {
+        return fixedExpenseId;
     }
 }

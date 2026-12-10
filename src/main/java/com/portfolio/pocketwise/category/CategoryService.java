@@ -3,6 +3,7 @@ package com.portfolio.pocketwise.category;
 import com.portfolio.pocketwise.category.dto.CategoryRequest;
 import com.portfolio.pocketwise.category.dto.CategoryResponse;
 import com.portfolio.pocketwise.entry.EntryRepository;
+import com.portfolio.pocketwise.fixedexpense.FixedExpenseRepository;
 import com.portfolio.pocketwise.shared.exception.BusinessRuleException;
 import com.portfolio.pocketwise.shared.exception.InvalidRequestException;
 import com.portfolio.pocketwise.shared.exception.ResourceNotFoundException;
@@ -20,10 +21,13 @@ public class CategoryService {
 
     private final CategoryRepository repository;
     private final EntryRepository entryRepository;
+    private final FixedExpenseRepository fixedExpenseRepository;
 
-    public CategoryService(CategoryRepository repository, EntryRepository entryRepository) {
+    public CategoryService(CategoryRepository repository, EntryRepository entryRepository,
+                           FixedExpenseRepository fixedExpenseRepository) {
         this.repository = repository;
         this.entryRepository = entryRepository;
+        this.fixedExpenseRepository = fixedExpenseRepository;
     }
 
     public List<CategoryResponse> list(CategoryType type) {
@@ -69,6 +73,10 @@ public class CategoryService {
         if (entryRepository.existsByCategoryId(id)) {
             throw new BusinessRuleException(
                     "Category '%s' has entries and cannot be deleted".formatted(category.getName()));
+        }
+        if (fixedExpenseRepository.existsByCategoryId(id)) {
+            throw new BusinessRuleException(
+                    "Category '%s' is used by fixed expenses and cannot be deleted".formatted(category.getName()));
         }
         repository.delete(category);
     }

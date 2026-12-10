@@ -14,7 +14,8 @@ public record EntryResponse(
         BigDecimal amount,
         LocalDate date,
         CategoryType type,
-        Reference category
+        Reference category,
+        Long fixedExpenseId
 ) {
 
     public static EntryResponse from(Entry entry) {
@@ -25,6 +26,7 @@ public record EntryResponse(
                 entry.getAmount(),
                 entry.getDate(),
                 category.getType(),
-                new Reference(category.getId(), category.getName()));
+                new Reference(category.getId(), category.getName()),
+                entry.getFixedExpenseId());
     }
 }

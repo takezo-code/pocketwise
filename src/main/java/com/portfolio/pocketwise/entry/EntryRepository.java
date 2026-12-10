@@ -24,4 +24,8 @@ public interface EntryRepository extends JpaRepository<Entry, Long> {
                        @Param("type") CategoryType type);
 
     boolean existsByCategoryId(Long categoryId);
+
+    List<Entry> findByReferenceMonthAndFixedExpenseIdIsNotNull(LocalDate referenceMonth);
+
+    boolean existsByFixedExpenseIdAndReferenceMonth(Long fixedExpenseId, LocalDate referenceMonth);
 }
