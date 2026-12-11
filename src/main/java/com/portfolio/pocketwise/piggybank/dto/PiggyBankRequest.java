@@ -11,13 +11,13 @@ import java.time.LocalDate;
 
 public record PiggyBankRequest(
 
-        @NotBlank(message = "is required")
-        @Size(max = 60, message = "must have at most 60 characters")
+        @NotBlank(message = "Campo obrigatório")
+        @Size(max = 60, message = "Use no máximo 60 caracteres")
         String name,
 
-        @NotNull(message = "is required")
-        @Positive(message = "must be greater than zero")
-        @Digits(integer = 17, fraction = 2, message = "must have at most 2 decimal places")
+        @NotNull(message = "Campo obrigatório")
+        @Positive(message = "Precisa ser maior que zero")
+        @Digits(integer = 17, fraction = 2, message = "Use no máximo 2 casas decimais")
         BigDecimal targetAmount,
 
         LocalDate targetDate

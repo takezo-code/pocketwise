@@ -43,7 +43,7 @@ public class CategoryService {
 
     public Category findEntity(Long id) {
         return repository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Category", id));
+                .orElseThrow(() -> new ResourceNotFoundException("categoria", id));
     }
 
     @Transactional
@@ -72,26 +72,26 @@ public class CategoryService {
         Category category = findEntity(id);
         if (entryRepository.existsByCategoryId(id)) {
             throw new BusinessRuleException(
-                    "Category '%s' has entries and cannot be deleted".formatted(category.getName()));
+                    "A categoria '%s' tem lançamentos e não pode ser excluída".formatted(category.getName()));
         }
         if (fixedExpenseRepository.existsByCategoryId(id)) {
             throw new BusinessRuleException(
-                    "Category '%s' is used by fixed expenses and cannot be deleted".formatted(category.getName()));
+                    "A categoria '%s' é usada por gastos fixos e não pode ser excluída".formatted(category.getName()));
         }
         repository.delete(category);
     }
 
     private static void validateGroup(CategoryRequest request) {
         if (request.type() == CategoryType.EXPENSE && request.budgetGroup() == null) {
-            throw new InvalidRequestException("Expense categories need a budget group (NEEDS or WANTS)");
+            throw new InvalidRequestException("Categorias de despesa precisam de um grupo do orçamento (NEEDS ou WANTS)");
         }
         if (request.type() == CategoryType.INCOME && request.budgetGroup() != null) {
-            throw new InvalidRequestException("Income categories do not have a budget group");
+            throw new InvalidRequestException("Categorias de receita não têm grupo do orçamento");
         }
     }
 
     private static BusinessRuleException duplicateName(CategoryRequest request) {
-        return new BusinessRuleException("A category named '%s' already exists for %s"
+        return new BusinessRuleException("Já existe uma categoria '%s' do tipo %s"
                 .formatted(request.name().trim(), request.type()));
     }
 }

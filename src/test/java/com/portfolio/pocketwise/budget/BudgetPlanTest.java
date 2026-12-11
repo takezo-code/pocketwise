@@ -28,7 +28,7 @@ class BudgetPlanTest {
     void refusesWrongTotal() {
         assertThatThrownBy(() -> new BudgetPlan(50, 30, 30))
                 .isInstanceOf(InvalidRequestException.class)
-                .hasMessage("Budget percentages must add up to 100");
+                .hasMessage("Os percentuais do orçamento precisam somar 100");
     }
 
     @Test

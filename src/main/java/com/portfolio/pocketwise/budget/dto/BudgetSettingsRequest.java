@@ -9,16 +9,16 @@ import java.math.BigDecimal;
 
 public record BudgetSettingsRequest(
 
-        @NotNull(message = "is required")
-        @PositiveOrZero(message = "cannot be negative")
-        @Digits(integer = 17, fraction = 2, message = "must have at most 2 decimal places")
+        @NotNull(message = "Campo obrigatório")
+        @PositiveOrZero(message = "Não pode ser negativo")
+        @Digits(integer = 17, fraction = 2, message = "Use no máximo 2 casas decimais")
         BigDecimal monthlyIncome,
 
-        @NotNull(message = "is required")
-        @Digits(integer = 17, fraction = 2, message = "must have at most 2 decimal places")
+        @NotNull(message = "Campo obrigatório")
+        @Digits(integer = 17, fraction = 2, message = "Use no máximo 2 casas decimais")
         BigDecimal initialBalance,
 
-        @NotNull(message = "is required")
+        @NotNull(message = "Campo obrigatório")
         BudgetPreset preset,
 
         Integer needsPercent,

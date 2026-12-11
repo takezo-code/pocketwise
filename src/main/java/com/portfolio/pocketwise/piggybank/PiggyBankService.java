@@ -82,7 +82,7 @@ public class PiggyBankService {
         PiggyBank piggyBank = findEntity(id);
         if (movementRepository.savedIn(id).signum() > 0) {
             throw new BusinessRuleException(
-                    "Withdraw the money from '%s' before deleting it".formatted(piggyBank.getName()));
+                    "Retire o dinheiro de '%s' antes de excluí-lo".formatted(piggyBank.getName()));
         }
         repository.delete(piggyBank);
     }
@@ -91,12 +91,12 @@ public class PiggyBankService {
     public PiggyBankResponse move(Long id, MovementRequest request) {
         PiggyBank piggyBank = findEntity(id);
         if (request.type() == MovementType.DEPOSIT && request.amount().compareTo(balanceService.available()) > 0) {
-            throw new BusinessRuleException("Not enough available balance for this deposit");
+            throw new BusinessRuleException("Saldo disponível insuficiente para este depósito");
         }
         if (request.type() == MovementType.WITHDRAWAL
                 && request.amount().compareTo(movementRepository.savedIn(id)) > 0) {
             throw new BusinessRuleException(
-                    "'%s' does not have enough money for this withdrawal".formatted(piggyBank.getName()));
+                    "'%s' não tem dinheiro suficiente para esta retirada".formatted(piggyBank.getName()));
         }
         LocalDate date = request.date() != null ? request.date() : LocalDate.now(clock);
         movementRepository.save(new PiggyBankMovement(piggyBank, request.type(), request.amount(), date));
@@ -109,10 +109,10 @@ public class PiggyBankService {
     }
 
     private PiggyBank findEntity(Long id) {
-        return repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Piggy bank", id));
+        return repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("cofrinho", id));
     }
 
     private static BusinessRuleException duplicateName(PiggyBankRequest request) {
-        return new BusinessRuleException("A piggy bank named '%s' already exists".formatted(request.name().trim()));
+        return new BusinessRuleException("Já existe um cofrinho chamado '%s'".formatted(request.name().trim()));
     }
 }

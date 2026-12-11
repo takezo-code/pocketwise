@@ -73,7 +73,7 @@ class ReportIntegrationTest {
                 .andExpect(content().contentTypeCompatibleWith("text/csv"))
                 .andExpect(header().string("Content-Disposition",
                         containsString("pocketwise-report-2096-04-01-to-2096-04-30.csv")))
-                .andExpect(content().string(containsString("Report Food,NEEDS,750.00,75")));
+                .andExpect(content().string(containsString("Report Food,Necessidade,750.00,75")));
     }
 
     @Test

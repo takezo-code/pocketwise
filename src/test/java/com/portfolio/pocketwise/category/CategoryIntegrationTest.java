@@ -57,6 +57,6 @@ class CategoryIntegrationTest {
                                 { "name": "Misc", "type": "EXPENSE" }
                                 """))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.detail").value("Expense categories need a budget group (NEEDS or WANTS)"));
+                .andExpect(jsonPath("$.detail").value("Categorias de despesa precisam de um grupo do orçamento (NEEDS ou WANTS)"));
     }
 }

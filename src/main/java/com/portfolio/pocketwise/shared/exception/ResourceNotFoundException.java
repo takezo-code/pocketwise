@@ -3,6 +3,6 @@ package com.portfolio.pocketwise.shared.exception;
 public class ResourceNotFoundException extends RuntimeException {
 
     public ResourceNotFoundException(String resource, Long id) {
-        super("%s with id %d not found".formatted(resource, id));
+        super("Registro não encontrado: %s com id %d".formatted(resource, id));
     }
 }

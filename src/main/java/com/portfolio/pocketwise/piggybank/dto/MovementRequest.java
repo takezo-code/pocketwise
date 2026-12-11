@@ -10,12 +10,12 @@ import java.time.LocalDate;
 
 public record MovementRequest(
 
-        @NotNull(message = "is required (DEPOSIT or WITHDRAWAL)")
+        @NotNull(message = "Campo obrigatório (DEPOSIT ou WITHDRAWAL)")
         MovementType type,
 
-        @NotNull(message = "is required")
-        @Positive(message = "must be greater than zero")
-        @Digits(integer = 17, fraction = 2, message = "must have at most 2 decimal places")
+        @NotNull(message = "Campo obrigatório")
+        @Positive(message = "Precisa ser maior que zero")
+        @Digits(integer = 17, fraction = 2, message = "Use no máximo 2 casas decimais")
         BigDecimal amount,
 
         LocalDate date

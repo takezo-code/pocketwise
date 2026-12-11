@@ -48,8 +48,8 @@ class PeriodSummaryTest {
 
         String csv = new String(new CsvReportWriter().write(summary), StandardCharsets.UTF_8);
 
-        assertThat(csv).startsWith("﻿Pocketwise report,2027-01-01 to 2027-01-31");
-        assertThat(csv).contains("Expenses,250.50\r\n");
-        assertThat(csv).contains("\"Bars, pubs\",WANTS,250.50,100\r\n");
+        assertThat(csv).startsWith("﻿Relatório Pocketwise,2027-01-01 a 2027-01-31");
+        assertThat(csv).contains("Despesas,250.50\r\n");
+        assertThat(csv).contains("\"Bars, pubs\",Desejo,250.50,100\r\n");
     }
 }

@@ -51,7 +51,7 @@ public class BudgetService {
                 .anyMatch(percent -> percent == null);
         if (incomplete) {
             throw new InvalidRequestException(
-                    "A custom plan needs needsPercent, wantsPercent and savingsPercent");
+                    "Um plano personalizado precisa de needsPercent, wantsPercent e savingsPercent");
         }
         return new BudgetPlan(request.needsPercent(), request.wantsPercent(), request.savingsPercent());
     }

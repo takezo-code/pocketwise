@@ -12,14 +12,13 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Locale;
 
 public final class AlertRules {
 
     static final int DUE_SOON_DAYS = 5;
     static final int NEAR_BUDGET_USAGE = 90;
 
-    private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("MMM d", Locale.ENGLISH);
+    private static final DateTimeFormatter DAY = DateTimeFormatter.ofPattern("dd/MM");
 
     private AlertRules() {
     }
@@ -30,18 +29,18 @@ public final class AlertRules {
 
         if (availableBalance.signum() < 0) {
             alerts.add(new Alert(Level.DANGER, Type.NEGATIVE_BALANCE,
-                    "Your available balance is negative"));
+                    "Seu saldo disponível está negativo"));
         }
 
         for (MonthlyFixedExpense expense : fixedExpenses) {
             if (expense.status() == PaymentStatus.OVERDUE) {
                 alerts.add(new Alert(Level.DANGER, Type.FIXED_EXPENSE_OVERDUE,
-                        "%s was due on %s".formatted(expense.name(), DAY.format(expense.dueDate()))));
+                        "%s venceu em %s".formatted(expense.name(), DAY.format(expense.dueDate()))));
             } else if (expense.status() == PaymentStatus.PENDING) {
                 long days = ChronoUnit.DAYS.between(today, expense.dueDate());
                 if (days >= 0 && days <= DUE_SOON_DAYS) {
                     alerts.add(new Alert(Level.WARNING, Type.FIXED_EXPENSE_DUE_SOON,
-                            "%s is due %s".formatted(expense.name(), dueIn(days, expense.dueDate()))));
+                            "%s vence %s".formatted(expense.name(), dueIn(days, expense.dueDate()))));
                 }
             }
         }
@@ -50,13 +49,17 @@ public final class AlertRules {
             if (!line.isSpending() || line.usage() == null) {
                 continue;
             }
-            String bucket = line.bucket().name().charAt(0) + line.bucket().name().substring(1).toLowerCase(Locale.ROOT);
+            String bucket = switch (line.bucket()) {
+                case NEEDS -> "necessidades";
+                case WANTS -> "desejos";
+                case SAVINGS -> "poupança";
+            };
             if (line.usage() > 100) {
                 alerts.add(new Alert(Level.DANGER, Type.OVER_BUDGET,
-                        "%s spending is at %d%% of the plan".formatted(bucket, line.usage())));
+                        "Gastos com %s em %d%% do plano".formatted(bucket, line.usage())));
             } else if (line.usage() >= NEAR_BUDGET_USAGE) {
                 alerts.add(new Alert(Level.WARNING, Type.NEAR_BUDGET,
-                        "%s spending is at %d%% of the plan".formatted(bucket, line.usage())));
+                        "Gastos com %s em %d%% do plano".formatted(bucket, line.usage())));
             }
         }
 
@@ -66,11 +69,11 @@ public final class AlertRules {
 
     private static String dueIn(long days, LocalDate dueDate) {
         if (days == 0) {
-            return "today";
+            return "hoje";
         }
         if (days == 1) {
-            return "tomorrow";
+            return "amanhã";
         }
-        return "in %d days (%s)".formatted(days, DAY.format(dueDate));
+        return "em %d dias (%s)".formatted(days, DAY.format(dueDate));
     }
 }

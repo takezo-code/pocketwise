@@ -18,18 +18,18 @@ public class CsvReportWriter {
 
     public byte[] write(PeriodSummary summary) {
         StringBuilder csv = new StringBuilder(BOM);
-        row(csv, "Pocketwise report", summary.from() + " to " + summary.to());
+        row(csv, "Relatório Pocketwise", summary.from() + " a " + summary.to());
         csv.append(LINE_BREAK);
-        row(csv, "Metric", "Value");
-        row(csv, "Income", money(summary.income()));
-        row(csv, "Expenses", money(summary.expenses()));
-        row(csv, "Net", money(summary.net()));
-        row(csv, "Savings rate (%)", summary.savingsRate() == null ? "" : summary.savingsRate().toString());
-        row(csv, "Moved to piggy banks", money(summary.movedToPiggyBanks()));
+        row(csv, "Indicador", "Valor");
+        row(csv, "Receitas", money(summary.income()));
+        row(csv, "Despesas", money(summary.expenses()));
+        row(csv, "Saldo do período", money(summary.net()));
+        row(csv, "Taxa de poupança (%)", summary.savingsRate() == null ? "" : summary.savingsRate().toString());
+        row(csv, "Guardado nos cofrinhos", money(summary.movedToPiggyBanks()));
         csv.append(LINE_BREAK);
-        row(csv, "Category", "Budget group", "Total", "Share of expenses (%)");
+        row(csv, "Categoria", "Grupo", "Total", "Participação nas despesas (%)");
         for (CategoryLine line : summary.expensesByCategory()) {
-            row(csv, line.name(), line.budgetGroup().name(), money(line.total()), String.valueOf(line.percentage()));
+            row(csv, line.name(), line.budgetGroup().label(), money(line.total()), String.valueOf(line.percentage()));
         }
         return csv.toString().getBytes(StandardCharsets.UTF_8);
     }

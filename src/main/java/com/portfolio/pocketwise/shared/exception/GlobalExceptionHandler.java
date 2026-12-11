@@ -27,22 +27,22 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     @ExceptionHandler(ResourceNotFoundException.class)
     public ProblemDetail handleNotFound(ResourceNotFoundException ex) {
-        return problem(HttpStatus.NOT_FOUND, "Resource not found", ex.getMessage());
+        return problem(HttpStatus.NOT_FOUND, "Registro não encontrado", ex.getMessage());
     }
 
     @ExceptionHandler(BusinessRuleException.class)
     public ProblemDetail handleBusinessRule(BusinessRuleException ex) {
-        return problem(HttpStatus.CONFLICT, "Business rule violated", ex.getMessage());
+        return problem(HttpStatus.CONFLICT, "Regra de negócio violada", ex.getMessage());
     }
 
     @ExceptionHandler(InvalidRequestException.class)
     public ProblemDetail handleInvalidRequest(InvalidRequestException ex) {
-        return problem(HttpStatus.BAD_REQUEST, "Invalid request", ex.getMessage());
+        return problem(HttpStatus.BAD_REQUEST, "Requisição inválida", ex.getMessage());
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ProblemDetail handleDataIntegrity(DataIntegrityViolationException ex) {
-        return problem(HttpStatus.CONFLICT, "Data conflict", "The operation conflicts with existing data");
+        return problem(HttpStatus.CONFLICT, "Conflito de dados", "A operação conflita com dados existentes");
     }
 
     @Override
@@ -55,8 +55,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         }
 
         ProblemDetail problem = ex.getBody();
-        problem.setTitle("Invalid data");
-        problem.setDetail("One or more fields are invalid");
+        problem.setTitle("Dados inválidos");
+        problem.setDetail("Um ou mais campos são inválidos");
         problem.setProperty("errors", errors);
 
         return handleExceptionInternal(ex, problem, headers, status, request);
@@ -67,16 +67,16 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             HttpMessageNotReadableException ex, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
 
         ProblemDetail problem = ProblemDetail.forStatus(status);
-        problem.setTitle("Invalid data");
+        problem.setTitle("Dados inválidos");
 
         if (ex.getCause() instanceof InvalidFormatException invalid && invalid.getTargetType().isEnum()) {
             String accepted = Arrays.stream(invalid.getTargetType().getEnumConstants())
                     .map(Object::toString)
                     .collect(Collectors.joining(", "));
-            problem.setDetail("One or more fields are invalid");
-            problem.setProperty("errors", Map.of(fieldPath(invalid), "must be one of: " + accepted));
+            problem.setDetail("Um ou mais campos são inválidos");
+            problem.setProperty("errors", Map.of(fieldPath(invalid), "Use um destes valores: " + accepted));
         } else {
-            problem.setDetail("Malformed JSON request body");
+            problem.setDetail("O corpo da requisição não é um JSON válido");
         }
 
         return handleExceptionInternal(ex, problem, headers, status, request);

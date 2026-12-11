@@ -7,7 +7,7 @@ public enum BudgetPreset {
     FIFTY_THIRTY_TWENTY("50/30/20", new BudgetPlan(50, 30, 20)),
     SIXTY_THIRTY_TEN("60/30/10", new BudgetPlan(60, 30, 10)),
     SEVENTY_TWENTY_TEN("70/20/10", new BudgetPlan(70, 20, 10)),
-    CUSTOM("Custom", null);
+    CUSTOM("Personalizado", null);
 
     private final String label;
     private final BudgetPlan plan;

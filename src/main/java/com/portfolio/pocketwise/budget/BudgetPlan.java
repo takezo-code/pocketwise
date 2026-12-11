@@ -12,10 +12,10 @@ public record BudgetPlan(int needsPercent, int wantsPercent, int savingsPercent)
 
     public BudgetPlan {
         if (needsPercent < 0 || wantsPercent < 0 || savingsPercent < 0) {
-            throw new InvalidRequestException("Budget percentages cannot be negative");
+            throw new InvalidRequestException("Os percentuais do orçamento não podem ser negativos");
         }
         if (needsPercent + wantsPercent + savingsPercent != 100) {
-            throw new InvalidRequestException("Budget percentages must add up to 100");
+            throw new InvalidRequestException("Os percentuais do orçamento precisam somar 100");
         }
     }
 

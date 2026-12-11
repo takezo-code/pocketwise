@@ -33,7 +33,7 @@ public class ReportService {
         LocalDate start = from != null ? from : currentMonth.atDay(1);
         LocalDate end = to != null ? to : currentMonth.atEndOfMonth();
         if (start.isAfter(end)) {
-            throw new InvalidRequestException("'from' must be on or before 'to'");
+            throw new InvalidRequestException("'from' precisa ser igual ou anterior a 'to'");
         }
         return PeriodSummary.calculate(
                 start,

@@ -34,7 +34,7 @@ public class EntryService {
         LocalDate start = from != null ? from : currentMonth.atDay(1);
         LocalDate end = to != null ? to : currentMonth.atEndOfMonth();
         if (start.isAfter(end)) {
-            throw new InvalidRequestException("'from' must be on or before 'to'");
+            throw new InvalidRequestException("'from' precisa ser igual ou anterior a 'to'");
         }
         return repository.search(start, end, categoryId, type).stream().map(EntryResponse::from).toList();
     }
@@ -64,6 +64,6 @@ public class EntryService {
     }
 
     private Entry findEntity(Long id) {
-        return repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Entry", id));
+        return repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("lançamento", id));
     }
 }

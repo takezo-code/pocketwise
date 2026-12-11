@@ -12,21 +12,21 @@ import java.math.BigDecimal;
 
 public record FixedExpenseRequest(
 
-        @NotBlank(message = "is required")
-        @Size(max = 60, message = "must have at most 60 characters")
+        @NotBlank(message = "Campo obrigatório")
+        @Size(max = 60, message = "Use no máximo 60 caracteres")
         String name,
 
-        @NotNull(message = "is required")
-        @Positive(message = "must be greater than zero")
-        @Digits(integer = 17, fraction = 2, message = "must have at most 2 decimal places")
+        @NotNull(message = "Campo obrigatório")
+        @Positive(message = "Precisa ser maior que zero")
+        @Digits(integer = 17, fraction = 2, message = "Use no máximo 2 casas decimais")
         BigDecimal expectedAmount,
 
-        @NotNull(message = "is required")
-        @Min(value = 1, message = "must be between 1 and 31")
-        @Max(value = 31, message = "must be between 1 and 31")
+        @NotNull(message = "Campo obrigatório")
+        @Min(value = 1, message = "Use um dia entre 1 e 31")
+        @Max(value = 31, message = "Use um dia entre 1 e 31")
         Integer dueDay,
 
-        @NotNull(message = "is required")
+        @NotNull(message = "Campo obrigatório")
         Long categoryId
 ) {
 }

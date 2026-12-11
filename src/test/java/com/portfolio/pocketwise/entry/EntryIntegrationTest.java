@@ -60,7 +60,7 @@ class EntryIntegrationTest {
 
         mockMvc.perform(delete("/api/categories/{id}", category))
                 .andExpect(status().isConflict())
-                .andExpect(jsonPath("$.detail").value("Category 'Entry Test Used' has entries and cannot be deleted"));
+                .andExpect(jsonPath("$.detail").value("A categoria 'Entry Test Used' tem lançamentos e não pode ser excluída"));
     }
 
     @Test
@@ -72,7 +72,7 @@ class EntryIntegrationTest {
                                 { "description": "Bad", "amount": -5 }
                                 """))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.errors.amount").value("must be greater than zero"))
+                .andExpect(jsonPath("$.errors.amount").value("Precisa ser maior que zero"))
                 .andExpect(jsonPath("$.errors.date").exists())
                 .andExpect(jsonPath("$.errors.categoryId").exists());
     }

@@ -62,7 +62,7 @@ class BudgetIntegrationTest {
                                   "needsPercent": 40, "wantsPercent": 30, "savingsPercent": 20 }
                                 """))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.detail").value("Budget percentages must add up to 100"));
+                .andExpect(jsonPath("$.detail").value("Os percentuais do orçamento precisam somar 100"));
 
         mockMvc.perform(put("/api/budget/settings")
                         .contentType(MediaType.APPLICATION_JSON)

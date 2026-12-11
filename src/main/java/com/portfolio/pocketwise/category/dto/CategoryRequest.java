@@ -8,11 +8,11 @@ import jakarta.validation.constraints.Size;
 
 public record CategoryRequest(
 
-        @NotBlank(message = "is required")
-        @Size(max = 60, message = "must have at most 60 characters")
+        @NotBlank(message = "Campo obrigatório")
+        @Size(max = 60, message = "Use no máximo 60 caracteres")
         String name,
 
-        @NotNull(message = "is required (INCOME or EXPENSE)")
+        @NotNull(message = "Campo obrigatório (INCOME ou EXPENSE)")
         CategoryType type,
 
         BudgetGroup budgetGroup

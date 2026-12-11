@@ -40,32 +40,32 @@ public class PdfReportWriter {
         PdfWriter.getInstance(document, output);
         document.open();
 
-        document.add(new Paragraph("Pocketwise report", titleFont));
-        document.add(new Paragraph("%s to %s".formatted(DATE.format(summary.from()), DATE.format(summary.to())),
+        document.add(new Paragraph("Relatório Pocketwise", titleFont));
+        document.add(new Paragraph("%s a %s".formatted(DATE.format(summary.from()), DATE.format(summary.to())),
                 subtitleFont));
 
-        document.add(section("Summary"));
+        document.add(section("Resumo"));
         PdfPTable totals = table(2, 3f, 2f);
-        totals.addCell(header("Metric"));
-        totals.addCell(header("Value"));
-        addRow(totals, "Income", money(summary.income()));
-        addRow(totals, "Expenses", money(summary.expenses()));
-        addRow(totals, "Net", money(summary.net()));
-        addRow(totals, "Savings rate", summary.savingsRate() == null ? "-" : summary.savingsRate() + "%");
-        addRow(totals, "Moved to piggy banks", money(summary.movedToPiggyBanks()));
+        totals.addCell(header("Indicador"));
+        totals.addCell(header("Valor"));
+        addRow(totals, "Receitas", money(summary.income()));
+        addRow(totals, "Despesas", money(summary.expenses()));
+        addRow(totals, "Saldo do período", money(summary.net()));
+        addRow(totals, "Taxa de poupança", summary.savingsRate() == null ? "-" : summary.savingsRate() + "%");
+        addRow(totals, "Guardado nos cofrinhos", money(summary.movedToPiggyBanks()));
         document.add(totals);
 
-        document.add(section("Spending by category"));
+        document.add(section("Gastos por categoria"));
         if (summary.expensesByCategory().isEmpty()) {
-            document.add(new Paragraph("No expenses in this period.", cellFont));
+            document.add(new Paragraph("Nenhuma despesa neste período.", cellFont));
         } else {
             PdfPTable categories = table(4, 3f, 2f, 2f, 1.2f);
-            categories.addCell(header("Category"));
-            categories.addCell(header("Budget group"));
+            categories.addCell(header("Categoria"));
+            categories.addCell(header("Grupo"));
             categories.addCell(header("Total"));
-            categories.addCell(header("Share"));
+            categories.addCell(header("Participação"));
             for (CategoryLine line : summary.expensesByCategory()) {
-                addRow(categories, line.name(), line.budgetGroup().name(), money(line.total()),
+                addRow(categories, line.name(), line.budgetGroup().label(), money(line.total()),
                         line.percentage() + "%");
             }
             document.add(categories);

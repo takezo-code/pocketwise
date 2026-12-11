@@ -64,7 +64,7 @@ class PiggyBankIntegrationTest {
 
         move(id, "DEPOSIT", "99999999.00")
                 .andExpect(status().isConflict())
-                .andExpect(jsonPath("$.detail").value("Not enough available balance for this deposit"));
+                .andExpect(jsonPath("$.detail").value("Saldo disponível insuficiente para este depósito"));
 
         move(id, "DEPOSIT", "100.00").andExpect(status().isOk());
         move(id, "WITHDRAWAL", "150.00").andExpect(status().isConflict());

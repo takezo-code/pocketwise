@@ -90,7 +90,7 @@ public class FixedExpenseService {
     public EntryResponse pay(Long id, PaymentRequest request) {
         FixedExpense expense = findEntity(id);
         if (entryRepository.existsByFixedExpenseIdAndReferenceMonth(id, request.month().atDay(1))) {
-            throw new BusinessRuleException("'%s' is already paid for %s".formatted(expense.getName(), request.month()));
+            throw new BusinessRuleException("'%s' já está pago em %s".formatted(expense.getName(), request.month()));
         }
         Entry payment = Entry.fixedExpensePayment(
                 expense.getName(),
@@ -103,18 +103,18 @@ public class FixedExpenseService {
     }
 
     private FixedExpense findEntity(Long id) {
-        return repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("Fixed expense", id));
+        return repository.findById(id).orElseThrow(() -> new ResourceNotFoundException("gasto fixo", id));
     }
 
     private Category expenseCategory(Long categoryId) {
         Category category = categoryService.findEntity(categoryId);
         if (!category.isExpense()) {
-            throw new InvalidRequestException("A fixed expense needs an EXPENSE category");
+            throw new InvalidRequestException("Um gasto fixo precisa de uma categoria de despesa");
         }
         return category;
     }
 
     private static BusinessRuleException duplicateName(FixedExpenseRequest request) {
-        return new BusinessRuleException("A fixed expense named '%s' already exists".formatted(request.name().trim()));
+        return new BusinessRuleException("Já existe um gasto fixo chamado '%s'".formatted(request.name().trim()));
     }
 }

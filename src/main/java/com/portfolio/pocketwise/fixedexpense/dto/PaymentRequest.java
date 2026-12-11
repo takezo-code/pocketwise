@@ -10,11 +10,11 @@ import java.time.YearMonth;
 
 public record PaymentRequest(
 
-        @NotNull(message = "is required (yyyy-MM)")
+        @NotNull(message = "Campo obrigatório (aaaa-MM)")
         YearMonth month,
 
-        @Positive(message = "must be greater than zero")
-        @Digits(integer = 17, fraction = 2, message = "must have at most 2 decimal places")
+        @Positive(message = "Precisa ser maior que zero")
+        @Digits(integer = 17, fraction = 2, message = "Use no máximo 2 casas decimais")
         BigDecimal amount,
 
         LocalDate paidOn

@@ -96,7 +96,7 @@ class FixedExpenseIntegrationTest {
                                 { "name": "Wrong", "expectedAmount": 10, "dueDay": 1, "categoryId": %d }
                                 """.formatted(income)))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.detail").value("A fixed expense needs an EXPENSE category"));
+                .andExpect(jsonPath("$.detail").value("Um gasto fixo precisa de uma categoria de despesa"));
     }
 
     @Test
@@ -108,7 +108,7 @@ class FixedExpenseIntegrationTest {
                                 { "name": "Bad day", "expectedAmount": 10, "dueDay": 32, "categoryId": 1 }
                                 """))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.errors.dueDay").value("must be between 1 and 31"));
+                .andExpect(jsonPath("$.errors.dueDay").value("Use um dia entre 1 e 31"));
     }
 
     private long createCategory(String name, String group) throws Exception {

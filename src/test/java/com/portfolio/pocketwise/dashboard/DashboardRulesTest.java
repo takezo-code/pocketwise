@@ -61,9 +61,9 @@ class DashboardRulesTest {
                 Type.NEGATIVE_BALANCE, Type.FIXED_EXPENSE_OVERDUE, Type.OVER_BUDGET,
                 Type.FIXED_EXPENSE_DUE_SOON, Type.NEAR_BUDGET);
         assertThat(alerts).extracting(Alert::message).contains(
-                "Rent was due on Mar 5",
-                "Internet is due in 3 days (Mar 13)",
-                "Wants spending is at 108% of the plan");
+                "Rent venceu em 05/03",
+                "Internet vence em 3 dias (13/03)",
+                "Gastos com desejos em 108% do plano");
     }
 
     @Test
