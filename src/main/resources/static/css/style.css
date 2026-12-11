@@ -100,22 +100,23 @@ select {
 }
 
 .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
     font: 700 1.5rem/1 var(--display);
     color: #FFFFFF;
     text-decoration: none;
     letter-spacing: -0.03em;
 }
 
-.brand::before {
-    content: "";
-    display: inline-block;
-    width: 0.7em;
-    height: 0.7em;
-    margin-right: 0.4em;
-    border-radius: 50%;
-    background: var(--gold);
-    box-shadow: inset -0.12em -0.12em 0 rgba(0, 0, 0, 0.18);
-    vertical-align: 0.02em;
+.brand img {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+}
+
+.brand-accent {
+    color: #2FCB6B;
 }
 
 .sidebar nav {
