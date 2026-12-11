@@ -2,7 +2,7 @@
 
 # 🪙 Pocketwise
 
-**App de finanças pessoais focado em guardar dinheiro: saldo único, gastos fixos, orçamento 50/30/20, cofrinhos, dashboard e relatórios em PDF/CSV.**
+**App de finanças pessoais focado em guardar dinheiro.<br>Você decide quanto quer poupar por mês e ele acompanha cada gasto para você chegar lá.**
 
 [![CI](https://github.com/takezo-code/pocketwise/actions/workflows/ci.yml/badge.svg)](https://github.com/takezo-code/pocketwise/actions/workflows/ci.yml)
 ![Java 21](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
@@ -31,6 +31,9 @@
 
 A maioria dos apps de finanças pergunta **"onde você gastou?"**. O Pocketwise pergunta
 **"quanto você está conseguindo guardar?"**.
+
+O nome junta *pocket* (bolso) e *wise* (esperto): ser esperto com o próprio bolso. É também um aceno
+à expressão *penny-wise*, de quem cuida bem de cada centavo.
 
 A pessoa abre o app, informa quanto ganha e escolhe como quer dividir a renda (50/30/20, 60/30/10,
 70/20/10 ou uma divisão própria). A partir daí, cada gasto cai em **necessidades** ou **desejos**, as
