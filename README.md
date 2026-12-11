@@ -1,6 +1,9 @@
 <div align="center">
 
-# 🪙 Pocketwise
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.png">
+  <img src="docs/images/logo.png" alt="Pocketwise" width="420">
+</picture>
 
 **App de finanças pessoais focado em guardar dinheiro.<br>Você decide quanto quer poupar por mês e ele acompanha cada gasto para você chegar lá.**
 
@@ -180,11 +183,11 @@ Content-Type: application/json
 ```json
 {
   "id": 61,
-  "description": "Electricity",
+  "description": "Conta de luz",
   "amount": 236.40,
   "date": "2026-12-14",
   "type": "EXPENSE",
-  "category": { "id": 4, "name": "Utilities" },
+  "category": { "id": 4, "name": "Contas da casa" },
   "fixedExpenseId": 2
 }
 ```
@@ -194,7 +197,7 @@ Content-Type: application/json
 ```json
 {
   "id": 2,
-  "name": "Japan trip",
+  "name": "Viagem ao Japão",
   "targetAmount": 15000.00,
   "targetDate": "2027-10-01",
   "progress": {
@@ -215,9 +218,9 @@ Todos os erros seguem o **ProblemDetail (RFC 9457)**. Erros de validação traze
 ```json
 {
   "status": 400,
-  "title": "Invalid data",
-  "detail": "One or more fields are invalid",
-  "errors": { "amount": "must be greater than zero", "categoryId": "is required" }
+  "title": "Dados inválidos",
+  "detail": "Um ou mais campos são inválidos",
+  "errors": { "amount": "Precisa ser maior que zero", "categoryId": "Campo obrigatório" }
 }
 ```
 
@@ -396,7 +399,7 @@ migrations, as `CHECK` e as consultas agregadas são testadas no mesmo banco da 
 | **Cartão de crédito** | A fatura é um gasto fixo | Cartões com fatura, fechamento e parcelas |
 | **Cofrinhos** | Sem rendimento | Rendimento como um novo tipo de movimento |
 | **Front** | JS puro com Chart.js por CDN | Framework com build, testes de interface e PWA para uso no celular |
-| **Idioma** | Interface em inglês, valores em reais | Internacionalização da interface e da API |
+| **Idioma** | Interface, mensagens e relatórios só em português | Internacionalização com `MessageSource` e escolha de idioma na interface |
 
 ---
 
