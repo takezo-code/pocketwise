@@ -7,7 +7,7 @@ export async function categoryOptions(type) {
         return categories.map(toOption);
     }
     return [
-        { label: 'Income', options: categories.filter(category => category.type === 'INCOME').map(toOption) },
-        { label: 'Expense', options: categories.filter(category => category.type === 'EXPENSE').map(toOption) },
+        { label: 'Receitas', options: categories.filter(category => category.type === 'INCOME').map(toOption) },
+        { label: 'Despesas', options: categories.filter(category => category.type === 'EXPENSE').map(toOption) },
     ];
 }

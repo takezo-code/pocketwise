@@ -10,31 +10,31 @@ function pocket(balance) {
     const negative = Number(balance.available) < 0;
 
     return h('section', { class: 'pocket', 'aria-labelledby': 'pocket-title' },
-        h('h2', { id: 'pocket-title', class: 'pocket-title' }, 'Everything you have'),
+        h('h2', { id: 'pocket-title', class: 'pocket-title' }, 'Tudo o que você tem'),
         h('p', { class: 'pocket-total' }, money(balance.total)),
-        h('div', { class: 'pocket-bar', role: 'img', 'aria-label': `${money(balance.available)} available and ${money(balance.saved)} in piggy banks` },
+        h('div', { class: 'pocket-bar', role: 'img', 'aria-label': `${money(balance.available)} disponíveis e ${money(balance.saved)} nos cofrinhos` },
             h('span', { class: 'pocket-available', style: `flex-grow: ${available / whole}` }),
             h('span', { class: 'pocket-saved', style: `flex-grow: ${saved / whole}` })),
         h('dl', { class: 'pocket-legend' },
-            h('div', { class: 'legend-available' }, h('dt', {}, 'Available to spend'),
+            h('div', { class: 'legend-available' }, h('dt', {}, 'Livre para gastar'),
                 h('dd', { class: negative ? 'negative' : null }, money(balance.available))),
-            h('div', { class: 'legend-saved' }, h('dt', {}, 'Kept in piggy banks'), h('dd', {}, money(balance.saved)))));
+            h('div', { class: 'legend-saved' }, h('dt', {}, 'Guardado nos cofrinhos'), h('dd', {}, money(balance.saved)))));
 }
 
 function monthFigures(summary) {
-    const rate = summary.savingsRate === null ? 'No income yet' : `${summary.savingsRate}%`;
+    const rate = summary.savingsRate === null ? 'Sem receitas ainda' : `${summary.savingsRate}%`;
     return h('dl', { class: 'figures' },
-        h('div', {}, h('dt', {}, 'Came in'), h('dd', { class: 'income' }, money(summary.income))),
-        h('div', {}, h('dt', {}, 'Went out'), h('dd', { class: 'expense' }, money(summary.expenses))),
-        h('div', {}, h('dt', {}, 'Left over'), h('dd', { class: Number(summary.net) < 0 ? 'expense' : null }, money(summary.net))),
-        h('div', {}, h('dt', {}, 'Savings rate'), h('dd', {}, rate)));
+        h('div', {}, h('dt', {}, 'Entrou'), h('dd', { class: 'income' }, money(summary.income))),
+        h('div', {}, h('dt', {}, 'Saiu'), h('dd', { class: 'expense' }, money(summary.expenses))),
+        h('div', {}, h('dt', {}, 'Sobrou'), h('dd', { class: Number(summary.net) < 0 ? 'expense' : null }, money(summary.net))),
+        h('div', {}, h('dt', {}, 'Taxa de poupança'), h('dd', {}, rate)));
 }
 
 function alertList(alerts) {
     if (alerts.length === 0) {
         return null;
     }
-    return h('section', { class: 'alerts', 'aria-label': 'Alerts' },
+    return h('section', { class: 'alerts', 'aria-label': 'Alertas' },
         h('ul', {}, alerts.map(alert => h('li', { class: `alert ${alert.level.toLowerCase()}` }, alert.message))));
 }
 
@@ -42,12 +42,12 @@ const PRESET_LABELS = {
     FIFTY_THIRTY_TWENTY: '50/30/20',
     SIXTY_THIRTY_TEN: '60/30/10',
     SEVENTY_TWENTY_TEN: '70/20/10',
-    CUSTOM: 'Custom',
+    CUSTOM: 'Personalizado',
 };
 
 function planDescription(budget) {
     const split = budget.lines.map(line => `${line.percent}%`).join(', ');
-    return `${PRESET_LABELS[budget.preset]} plan (${split}) on ${money(budget.plannedIncome)} of income`;
+    return `Plano ${PRESET_LABELS[budget.preset]} (${split}) sobre ${money(budget.plannedIncome)} de renda`;
 }
 
 function chartPanel(title, description, canvas, wide = false) {
@@ -58,19 +58,19 @@ function chartPanel(title, description, canvas, wide = false) {
 
 function billsPanel(bills, month, refresh) {
     const list = bills.length === 0
-        ? emptyState('No fixed expenses yet. Add rent, bills and subscriptions in Fixed expenses.')
+        ? emptyState('Nenhum gasto fixo ainda. Cadastre aluguel, contas e assinaturas em Gastos fixos.')
         : h('ul', { class: 'bills' }, bills.map(bill => h('li', {},
             h('span', { class: 'bill-name' }, bill.name),
-            h('span', { class: 'bill-due' }, `Due ${formatShortDate(bill.dueDate)}`),
+            h('span', { class: 'bill-due' }, `Vence ${formatShortDate(bill.dueDate)}`),
             h('span', { class: 'bill-amount' }, money(bill.paidAmount ?? bill.expectedAmount)),
             statusBadge(bill.status),
             bill.status === 'PAID' ? h('span') : h('button', {
                 type: 'button', class: 'button small',
                 onclick: async () => { if (await openPaymentDialog(bill, month)) { refresh(); } },
-            }, 'Mark as paid'))));
+            }, 'Marcar como pago'))));
 
     return h('section', { class: 'bills-panel', 'aria-labelledby': 'bills-title' },
-        h('h2', { id: 'bills-title' }, `Fixed expenses in ${formatMonth(month)}`), list);
+        h('h2', { id: 'bills-title' }, `Gastos fixos de ${formatMonth(month)}`), list);
 }
 
 export async function render(view, { params, navigate, refresh }) {
@@ -78,10 +78,10 @@ export async function render(view, { params, navigate, refresh }) {
     const data = await api.get(query('/api/dashboard', { month }));
 
     const canvases = {
-        rate: h('canvas', { 'aria-label': 'Savings rate per month' }),
-        categories: h('canvas', { 'aria-label': 'Spending by category' }),
-        plan: h('canvas', { 'aria-label': 'Planned versus actual by budget group' }),
-        evolution: h('canvas', { 'aria-label': 'Income and expenses over six months' }),
+        rate: h('canvas', { 'aria-label': 'Taxa de poupança por mês' }),
+        categories: h('canvas', { 'aria-label': 'Gastos por categoria' }),
+        plan: h('canvas', { 'aria-label': 'Planejado e realizado por grupo do orçamento' }),
+        evolution: h('canvas', { 'aria-label': 'Receitas e despesas nos últimos seis meses' }),
     };
     const categories = data.summary.expensesByCategory;
 
@@ -89,12 +89,12 @@ export async function render(view, { params, navigate, refresh }) {
         pageHead('Dashboard', monthPicker(month, value => navigate('dashboard', { month: value }))),
         h('div', { class: 'overview' }, pocket(data.balance), monthFigures(data.summary)),
         alertList(data.alerts),
-        h('section', { class: 'chart-grid', 'aria-label': 'Charts' },
-            chartPanel('Savings rate', 'Share of income you kept each month', canvases.rate),
-            chartPanel('Where the money went', `Expenses by category in ${formatMonth(month)}`,
-                categories.length ? canvases.categories : emptyState('No expenses in this month.')),
-            chartPanel('Plan vs actual', planDescription(data.budget), canvases.plan),
-            chartPanel('Last six months', 'Income and expenses side by side', canvases.evolution)),
+        h('section', { class: 'chart-grid', 'aria-label': 'Gráficos' },
+            chartPanel('Taxa de poupança', 'Quanto da renda você guardou em cada mês', canvases.rate),
+            chartPanel('Para onde foi o dinheiro', `Despesas por categoria em ${formatMonth(month)}`,
+                categories.length ? canvases.categories : emptyState('Nenhuma despesa neste mês.')),
+            chartPanel('Plano e realidade', planDescription(data.budget), canvases.plan),
+            chartPanel('Últimos seis meses', 'Receitas e despesas lado a lado', canvases.evolution)),
         billsPanel(data.fixedExpenses, month, refresh));
 
     savingsRateChart(canvases.rate, data.evolution, month);

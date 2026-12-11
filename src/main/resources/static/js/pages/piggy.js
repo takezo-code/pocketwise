@@ -5,14 +5,14 @@ import {
 
 function openPiggyBankDialog(piggyBank) {
     return formDialog({
-        title: piggyBank ? 'Edit piggy bank' : 'New piggy bank',
-        intro: 'Set money aside for something specific. A target date tells you how much to keep each month.',
-        submitLabel: piggyBank ? 'Save piggy bank' : 'Create piggy bank',
+        title: piggyBank ? 'Editar cofrinho' : 'Novo cofrinho',
+        intro: 'Separe dinheiro para algo específico. Com uma data-alvo, o app diz quanto guardar por mês.',
+        submitLabel: piggyBank ? 'Salvar cofrinho' : 'Criar cofrinho',
         values: piggyBank ? { name: piggyBank.name, targetAmount: piggyBank.targetAmount, targetDate: piggyBank.targetDate } : {},
         fields: [
-            { name: 'name', label: 'Name', required: true },
-            { name: 'targetAmount', label: 'Target (R$)', type: 'number', step: '0.01', min: '0.01', required: true },
-            { name: 'targetDate', label: 'Target date (optional)', type: 'date' },
+            { name: 'name', label: 'Nome', required: true },
+            { name: 'targetAmount', label: 'Meta (R$)', type: 'number', step: '0.01', min: '0.01', required: true },
+            { name: 'targetDate', label: 'Data-alvo (opcional)', type: 'date' },
         ],
         onSubmit: values => piggyBank ? api.put(`/api/piggy-banks/${piggyBank.id}`, values) : api.post('/api/piggy-banks', values),
     });
@@ -21,15 +21,15 @@ function openPiggyBankDialog(piggyBank) {
 function openMovementDialog(piggyBank, type) {
     const deposit = type === 'DEPOSIT';
     return formDialog({
-        title: deposit ? `Put money in ${piggyBank.name}` : `Take money out of ${piggyBank.name}`,
+        title: deposit ? `Guardar em ${piggyBank.name}` : `Retirar de ${piggyBank.name}`,
         intro: deposit
-            ? 'The amount leaves your available balance and stays kept here.'
-            : `You have ${money(piggyBank.progress.saved)} here. It goes back to your available balance.`,
-        submitLabel: deposit ? 'Put money in' : 'Take money out',
+            ? 'O valor sai do saldo livre e fica guardado aqui.'
+            : `Você tem ${money(piggyBank.progress.saved)} aqui. O valor volta para o saldo livre.`,
+        submitLabel: deposit ? 'Guardar' : 'Retirar',
         values: { date: today() },
         fields: [
-            { name: 'amount', label: 'Amount (R$)', type: 'number', step: '0.01', min: '0.01', required: true },
-            { name: 'date', label: 'Date', type: 'date', required: true },
+            { name: 'amount', label: 'Valor (R$)', type: 'number', step: '0.01', min: '0.01', required: true },
+            { name: 'date', label: 'Data', type: 'date', required: true },
         ],
         onSubmit: values => api.post(`/api/piggy-banks/${piggyBank.id}/movements`, { type, ...values }),
     });
@@ -41,15 +41,15 @@ async function openHistory(piggyBank) {
         return;
     }
     const dialog = h('dialog', { class: 'sheet' },
-        h('h2', {}, `${piggyBank.name} history`),
+        h('h2', {}, `Histórico de ${piggyBank.name}`),
         movements.length === 0
-            ? emptyState('No money moved yet.')
+            ? emptyState('Nenhuma movimentação ainda.')
             : h('ul', { class: 'history' }, movements.map(movement => h('li', {},
                 h('span', {}, formatDate(movement.date)),
                 h('span', { class: movement.type === 'DEPOSIT' ? 'income' : 'expense' },
-                    `${movement.type === 'DEPOSIT' ? 'Put in' : 'Taken out'} ${money(movement.amount)}`)))),
+                    `${movement.type === 'DEPOSIT' ? 'Guardado' : 'Retirado'} ${money(movement.amount)}`)))),
         h('div', { class: 'dialog-actions' },
-            h('button', { type: 'button', class: 'button primary', onclick: () => dialog.close() }, 'Close')));
+            h('button', { type: 'button', class: 'button primary', onclick: () => dialog.close() }, 'Fechar')));
     dialog.addEventListener('close', () => dialog.remove());
     document.body.append(dialog);
     dialog.showModal();
@@ -57,16 +57,16 @@ async function openHistory(piggyBank) {
 
 function pace(progress, targetDate) {
     if (progress.completed) {
-        return 'Goal reached. Nice work.';
+        return 'Meta alcançada. Mandou bem!';
     }
     if (!targetDate) {
-        return `${money(progress.remaining)} to go, no deadline.`;
+        return `Faltam ${money(progress.remaining)}, sem prazo definido.`;
     }
     if (progress.monthsLeft === 0) {
-        return `The target date passed with ${money(progress.remaining)} to go.`;
+        return `A data-alvo passou e ainda faltam ${money(progress.remaining)}.`;
     }
-    const months = progress.monthsLeft === 1 ? 'this month' : `for ${progress.monthsLeft} months`;
-    return `Keep ${money(progress.monthlyNeeded)} ${months} to reach it by ${formatDate(targetDate)}.`;
+    const months = progress.monthsLeft === 1 ? 'este mês' : `por ${progress.monthsLeft} meses`;
+    return `Guarde ${money(progress.monthlyNeeded)} ${months} para chegar lá até ${formatDate(targetDate)}.`;
 }
 
 function piggyBankItem(piggyBank, refresh) {
@@ -76,45 +76,45 @@ function piggyBankItem(piggyBank, refresh) {
         h('div', { class: 'piggy-head' },
             h('h2', {}, piggyBank.name),
             h('p', { class: 'piggy-amounts' },
-                h('strong', {}, money(progress.saved)), ` of ${money(piggyBank.targetAmount)}`)),
+                h('strong', {}, money(progress.saved)), ` de ${money(piggyBank.targetAmount)}`)),
         h('div', {
             class: 'progress', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100',
-            'aria-valuenow': String(progress.percentage), 'aria-label': `${piggyBank.name} progress`,
+            'aria-valuenow': String(progress.percentage), 'aria-label': `Progresso de ${piggyBank.name}`,
         }, h('span', { style: `width: ${progress.percentage}%` })),
-        h('p', { class: 'piggy-pace' }, `${progress.percentage}% saved. ${pace(progress, piggyBank.targetDate)}`),
+        h('p', { class: 'piggy-pace' }, `${progress.percentage}% guardado. ${pace(progress, piggyBank.targetDate)}`),
         h('div', { class: 'piggy-actions' },
-            h('button', { type: 'button', class: 'button primary small', onclick: async () => after(await openMovementDialog(piggyBank, 'DEPOSIT')) }, 'Put money in'),
+            h('button', { type: 'button', class: 'button primary small', onclick: async () => after(await openMovementDialog(piggyBank, 'DEPOSIT')) }, 'Guardar'),
             h('button', {
                 type: 'button', class: 'button small', disabled: Number(progress.saved) <= 0,
                 onclick: async () => after(await openMovementDialog(piggyBank, 'WITHDRAWAL')),
-            }, 'Take money out'),
-            h('button', { type: 'button', class: 'link', onclick: () => openHistory(piggyBank) }, 'History'),
-            h('button', { type: 'button', class: 'link', onclick: async () => after(await openPiggyBankDialog(piggyBank)) }, 'Edit'),
+            }, 'Retirar'),
+            h('button', { type: 'button', class: 'link', onclick: () => openHistory(piggyBank) }, 'Histórico'),
+            h('button', { type: 'button', class: 'link', onclick: async () => after(await openPiggyBankDialog(piggyBank)) }, 'Editar'),
             h('button', {
                 type: 'button', class: 'link danger',
                 onclick: async () => {
                     const confirmed = await confirmDialog({
-                        title: `Delete ${piggyBank.name}?`, confirmLabel: 'Delete piggy bank',
-                        message: 'Only empty piggy banks can be deleted. Take the money out first if there is any.',
+                        title: `Excluir ${piggyBank.name}?`, confirmLabel: 'Excluir cofrinho',
+                        message: 'Só dá para excluir cofrinhos vazios. Se ainda houver dinheiro, retire antes.',
                     });
                     if (confirmed) {
-                        after(await runAction(() => api.del(`/api/piggy-banks/${piggyBank.id}`), 'Piggy bank deleted') !== undefined);
+                        after(await runAction(() => api.del(`/api/piggy-banks/${piggyBank.id}`), 'Cofrinho excluído') !== undefined);
                     }
                 },
-            }, 'Delete')));
+            }, 'Excluir')));
 }
 
 export async function render(view, { refresh }) {
     const [piggyBanks, balance] = await Promise.all([api.get('/api/piggy-banks'), api.get('/api/balance')]);
 
     view.replaceChildren(
-        pageHead('Piggy banks', h('button', {
+        pageHead('Cofrinhos', h('button', {
             type: 'button', class: 'button primary',
             onclick: async () => { if (await openPiggyBankDialog()) { refresh(); } },
-        }, 'New piggy bank')),
+        }, 'Novo cofrinho')),
         h('p', { class: 'lead' },
-            `You keep ${money(balance.saved)} in piggy banks and have ${money(balance.available)} available to spend.`),
+            `Você tem ${money(balance.saved)} guardados nos cofrinhos e ${money(balance.available)} livres para gastar.`),
         piggyBanks.length === 0
-            ? emptyState('No piggy banks yet. Create one for a trip, an emergency reserve or anything you are saving for.')
+            ? emptyState('Nenhum cofrinho ainda. Crie um para uma viagem, uma reserva de emergência ou qualquer objetivo.')
             : h('ul', { class: 'piggy-list' }, piggyBanks.map(piggyBank => piggyBankItem(piggyBank, refresh))));
 }

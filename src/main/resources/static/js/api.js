@@ -1,6 +1,6 @@
 export class ApiError extends Error {
     constructor(status, problem) {
-        super(problem?.detail || `Request failed with status ${status}`);
+        super(problem?.detail || `A requisição falhou com status ${status}`);
         this.status = status;
         this.fieldErrors = problem?.errors || {};
     }

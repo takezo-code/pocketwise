@@ -36,9 +36,9 @@ export async function refresh() {
         await pages[name].render(view, { params, navigate, refresh });
     } catch (error) {
         view.replaceChildren(h('section', { class: 'load-error' },
-            h('h1', {}, 'This page could not load'),
+            h('h1', {}, 'Não foi possível carregar esta página'),
             h('p', {}, errorMessage(error)),
-            h('button', { type: 'button', class: 'button primary', onclick: refresh }, 'Try again')));
+            h('button', { type: 'button', class: 'button primary', onclick: refresh }, 'Tentar de novo')));
     } finally {
         view.removeAttribute('aria-busy');
     }

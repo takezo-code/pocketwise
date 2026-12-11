@@ -4,7 +4,7 @@ import {
     confirmDialog, currentMonth, emptyState, formatShortDate, formDialog, h, money, monthPicker, pageHead, runAction, today,
 } from '../ui.js';
 
-const STATUS_LABELS = { PAID: 'Paid', PENDING: 'Pending', OVERDUE: 'Overdue' };
+const STATUS_LABELS = { PAID: 'Pago', PENDING: 'Pendente', OVERDUE: 'Atrasado' };
 
 export function statusBadge(status) {
     return h('span', { class: `status ${status.toLowerCase()}` }, STATUS_LABELS[status]);
@@ -13,13 +13,13 @@ export function statusBadge(status) {
 export function openPaymentDialog(bill, month) {
     const paidOn = month === currentMonth() ? today() : bill.dueDate;
     return formDialog({
-        title: `Pay ${bill.name}`,
-        intro: 'Enter what you really paid. It is recorded as an expense entry.',
-        submitLabel: 'Mark as paid',
+        title: `Pagar ${bill.name}`,
+        intro: 'Informe quanto você pagou de fato. O valor entra como uma despesa nos lançamentos.',
+        submitLabel: 'Marcar como pago',
         values: { amount: bill.expectedAmount, paidOn },
         fields: [
-            { name: 'amount', label: 'Amount paid (R$)', type: 'number', step: '0.01', min: '0.01', required: true },
-            { name: 'paidOn', label: 'Paid on', type: 'date', required: true },
+            { name: 'amount', label: 'Valor pago (R$)', type: 'number', step: '0.01', min: '0.01', required: true },
+            { name: 'paidOn', label: 'Pago em', type: 'date', required: true },
         ],
         onSubmit: values => api.post(`/api/fixed-expenses/${bill.id}/payments`, { month, ...values }),
     });
@@ -28,17 +28,17 @@ export function openPaymentDialog(bill, month) {
 async function openFixedExpenseDialog(expense) {
     const options = await categoryOptions('EXPENSE');
     return formDialog({
-        title: expense ? 'Edit fixed expense' : 'Add fixed expense',
-        intro: 'Bills that come back every month. You confirm the real amount when you pay.',
-        submitLabel: expense ? 'Save fixed expense' : 'Add fixed expense',
+        title: expense ? 'Editar gasto fixo' : 'Novo gasto fixo',
+        intro: 'Contas que voltam todo mês. Você confirma o valor real na hora de pagar.',
+        submitLabel: expense ? 'Salvar gasto fixo' : 'Adicionar gasto fixo',
         values: expense
             ? { name: expense.name, expectedAmount: expense.expectedAmount, dueDay: expense.dueDay, categoryId: expense.category.id }
             : {},
         fields: [
-            { name: 'name', label: 'Name', required: true },
-            { name: 'expectedAmount', label: 'Expected amount (R$)', type: 'number', step: '0.01', min: '0.01', required: true },
-            { name: 'dueDay', label: 'Due day of the month', type: 'number', min: '1', max: '31', step: '1', required: true, hint: 'Day 31 falls on the last day of shorter months.' },
-            { name: 'categoryId', label: 'Category', type: 'select', numeric: true, options, placeholder: 'Choose a category', required: true },
+            { name: 'name', label: 'Nome', required: true },
+            { name: 'expectedAmount', label: 'Valor previsto (R$)', type: 'number', step: '0.01', min: '0.01', required: true },
+            { name: 'dueDay', label: 'Dia do vencimento', type: 'number', min: '1', max: '31', step: '1', required: true, hint: 'O dia 31 vira o último dia nos meses mais curtos.' },
+            { name: 'categoryId', label: 'Categoria', type: 'select', numeric: true, options, placeholder: 'Escolha uma categoria', required: true },
         ],
         onSubmit: values => expense
             ? api.put(`/api/fixed-expenses/${expense.id}`, values)
@@ -52,33 +52,33 @@ function actions(bill, expense, month, refresh) {
             type: 'button', class: 'link',
             onclick: async () => {
                 const confirmed = await confirmDialog({
-                    title: 'Undo payment?', confirmLabel: 'Undo payment',
-                    message: `The ${money(bill.paidAmount)} expense entry for ${bill.name} will be deleted.`,
+                    title: 'Desfazer pagamento?', confirmLabel: 'Desfazer pagamento',
+                    message: `A despesa de ${money(bill.paidAmount)} referente a ${bill.name} será excluída dos lançamentos.`,
                 });
-                if (confirmed && await runAction(() => api.del(`/api/entries/${bill.entryId}`), 'Payment undone') !== undefined) {
+                if (confirmed && await runAction(() => api.del(`/api/entries/${bill.entryId}`), 'Pagamento desfeito') !== undefined) {
                     refresh();
                 }
             },
-        }, 'Undo payment')
+        }, 'Desfazer pagamento')
         : h('button', {
             type: 'button', class: 'button small',
             onclick: async () => { if (await openPaymentDialog(bill, month)) { refresh(); } },
-        }, 'Mark as paid');
+        }, 'Marcar como pago');
 
     return h('td', { class: 'row-actions' }, pay,
-        h('button', { type: 'button', class: 'link', onclick: async () => { if (await openFixedExpenseDialog(expense)) { refresh(); } } }, 'Edit'),
+        h('button', { type: 'button', class: 'link', onclick: async () => { if (await openFixedExpenseDialog(expense)) { refresh(); } } }, 'Editar'),
         h('button', {
             type: 'button', class: 'link danger',
             onclick: async () => {
                 const confirmed = await confirmDialog({
-                    title: `Delete ${bill.name}?`, confirmLabel: 'Delete fixed expense',
-                    message: 'It stops showing up every month. Payments already made stay in your entries.',
+                    title: `Excluir ${bill.name}?`, confirmLabel: 'Excluir gasto fixo',
+                    message: 'Ele deixa de aparecer todo mês. Os pagamentos já feitos continuam nos lançamentos.',
                 });
-                if (confirmed && await runAction(() => api.del(`/api/fixed-expenses/${bill.id}`), 'Fixed expense deleted') !== undefined) {
+                if (confirmed && await runAction(() => api.del(`/api/fixed-expenses/${bill.id}`), 'Gasto fixo excluído') !== undefined) {
                     refresh();
                 }
             },
-        }, 'Delete'));
+        }, 'Excluir'));
 }
 
 export async function render(view, { params, navigate, refresh }) {
@@ -92,12 +92,12 @@ export async function render(view, { params, navigate, refresh }) {
     const paid = bills.reduce((sum, bill) => sum + Number(bill.paidAmount ?? 0), 0);
 
     const content = bills.length === 0
-        ? emptyState('No fixed expenses yet. Add rent, utilities, the card bill or any subscription you pay every month.')
+        ? emptyState('Nenhum gasto fixo ainda. Cadastre aluguel, contas da casa, a fatura do cartão ou qualquer assinatura que você paga todo mês.')
         : h('div', { class: 'table-wrap' }, h('table', {},
             h('thead', {}, h('tr', {},
-                h('th', { scope: 'col' }, 'Name'), h('th', { scope: 'col' }, 'Category'), h('th', { scope: 'col' }, 'Due'),
-                h('th', { scope: 'col', class: 'number' }, 'Expected'), h('th', { scope: 'col', class: 'number' }, 'Paid'),
-                h('th', { scope: 'col' }, 'Status'), h('th', { scope: 'col' }, h('span', { class: 'visually-hidden' }, 'Actions')))),
+                h('th', { scope: 'col' }, 'Nome'), h('th', { scope: 'col' }, 'Categoria'), h('th', { scope: 'col' }, 'Vencimento'),
+                h('th', { scope: 'col', class: 'number' }, 'Previsto'), h('th', { scope: 'col', class: 'number' }, 'Pago'),
+                h('th', { scope: 'col' }, 'Situação'), h('th', { scope: 'col' }, h('span', { class: 'visually-hidden' }, 'Ações')))),
             h('tbody', {}, bills.map(bill => h('tr', {},
                 h('td', {}, bill.name),
                 h('td', {}, bill.category.name),
@@ -107,17 +107,17 @@ export async function render(view, { params, navigate, refresh }) {
                 h('td', {}, statusBadge(bill.status)),
                 actions(bill, byId.get(bill.id), month, refresh)))),
             h('tfoot', {}, h('tr', {},
-                h('td', { colspan: 3 }, `${bills.length} fixed expenses`),
+                h('td', { colspan: 3 }, `${bills.length} ${bills.length === 1 ? 'gasto fixo' : 'gastos fixos'}`),
                 h('td', { class: 'number' }, money(expected)),
                 h('td', { class: 'number' }, money(paid)),
                 h('td', { colspan: 2 })))));
 
     view.replaceChildren(
-        pageHead('Fixed expenses',
+        pageHead('Gastos fixos',
             monthPicker(month, value => navigate('fixed', { month: value })),
             h('button', {
                 type: 'button', class: 'button primary',
                 onclick: async () => { if (await openFixedExpenseDialog()) { refresh(); } },
-            }, 'Add fixed expense')),
+            }, 'Novo gasto fixo')),
         content);
 }

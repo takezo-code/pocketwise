@@ -1,16 +1,18 @@
 import { ApiError } from './api.js';
 
 const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-const longDate = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-const shortDate = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-const monthLabel = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
-const shortMonth = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' });
+const longDate = new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const shortDate = new Intl.DateTimeFormat('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'UTC' });
+const monthLabel = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const shortMonth = new Intl.DateTimeFormat('pt-BR', { month: 'short', timeZone: 'UTC' });
 
 export const money = value => currency.format(Number(value ?? 0));
 export const formatDate = iso => longDate.format(new Date(`${iso}T00:00:00Z`));
 export const formatShortDate = iso => shortDate.format(new Date(`${iso}T00:00:00Z`));
+const capitalize = text => text.charAt(0).toUpperCase() + text.slice(1);
+
 export const formatMonth = yearMonth => monthLabel.format(new Date(`${yearMonth}-01T00:00:00Z`));
-export const formatShortMonth = yearMonth => shortMonth.format(new Date(`${yearMonth}-01T00:00:00Z`));
+export const formatShortMonth = yearMonth => capitalize(shortMonth.format(new Date(`${yearMonth}-01T00:00:00Z`)).replace('.', ''));
 
 const pad = number => String(number).padStart(2, '0');
 
@@ -62,7 +64,7 @@ export function pageHead(title, ...actions) {
 
 export function monthPicker(value, onChange) {
     return h('label', { class: 'month-picker' },
-        h('span', { class: 'visually-hidden' }, 'Month'),
+        h('span', { class: 'visually-hidden' }, 'Mês'),
         h('input', {
             type: 'month', value, required: true,
             onchange: event => event.target.value && onChange(event.target.value),
@@ -83,7 +85,7 @@ export function errorMessage(error) {
     if (error instanceof ApiError) {
         return error.message;
     }
-    return 'Could not reach the server. Check that the app is running and try again.';
+    return 'Não foi possível falar com o servidor. Confira se o app está rodando e tente de novo.';
 }
 
 function optionNodes(options, selected) {
@@ -158,7 +160,7 @@ export function formDialog({ title, intro, fields, values = {}, submitLabel, onS
             fields.map(field => fieldNode(field, values[field.name])),
             h('p', { class: 'form-error', role: 'alert' }),
             h('div', { class: 'dialog-actions' },
-                h('button', { type: 'button', class: 'button quiet', onclick: () => dialog.close() }, 'Cancel'),
+                h('button', { type: 'button', class: 'button quiet', onclick: () => dialog.close() }, 'Cancelar'),
                 h('button', { type: 'submit', class: 'button primary' }, submitLabel)));
         const dialog = h('dialog', { class: 'sheet' }, form);
         let result = null;
@@ -190,7 +192,7 @@ export function confirmDialog({ title, message, confirmLabel, danger = true }) {
             h('h2', {}, title),
             h('p', {}, message),
             h('div', { class: 'dialog-actions' },
-                h('button', { type: 'button', class: 'button quiet', onclick: () => dialog.close() }, 'Cancel'),
+                h('button', { type: 'button', class: 'button quiet', onclick: () => dialog.close() }, 'Cancelar'),
                 h('button', {
                     type: 'button', class: `button ${danger ? 'danger' : 'primary'}`,
                     onclick: () => { confirmed = true; dialog.close(); },

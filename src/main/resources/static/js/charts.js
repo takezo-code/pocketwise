@@ -37,7 +37,7 @@ export function destroyCharts() {
 function draw(canvas, config) {
     if (!window.Chart) {
         canvas.replaceWith(Object.assign(document.createElement('p'), {
-            className: 'empty', textContent: 'Charts need an internet connection to load Chart.js.',
+            className: 'empty', textContent: 'Os gráficos precisam de internet para carregar o Chart.js.',
         }));
         return;
     }
@@ -57,7 +57,7 @@ export function savingsRateChart(canvas, evolution, selectedMonth) {
         data: {
             labels: evolution.map(item => formatShortMonth(item.month)),
             datasets: [{
-                label: 'Savings rate',
+                label: 'Taxa de poupança',
                 data: evolution.map(item => item.savingsRate ?? 0),
                 backgroundColor: evolution.map(item => {
                     if ((item.savingsRate ?? 0) < 0) {
@@ -70,7 +70,7 @@ export function savingsRateChart(canvas, evolution, selectedMonth) {
         },
         options: {
             maintainAspectRatio: false,
-            plugins: { legend: { display: false }, tooltip: { callbacks: { label: context => `${context.parsed.y}% of income kept` } } },
+            plugins: { legend: { display: false }, tooltip: { callbacks: { label: context => `${context.parsed.y}% da renda guardada` } } },
             scales: { y: { ticks: { callback: value => `${value}%` }, grid: { color: colors.grid } }, x: { grid: { display: false } } },
         },
     });
@@ -99,15 +99,17 @@ export function categoryChart(canvas, categories) {
     });
 }
 
+const BUCKET_LABELS = { NEEDS: 'Necessidades', WANTS: 'Desejos', SAVINGS: 'Poupança' };
+
 export function planChart(canvas, lines) {
     const bucketColor = line => colors[line.bucket.toLowerCase()];
     draw(canvas, {
         type: 'bar',
         data: {
-            labels: lines.map(line => `${line.bucket.charAt(0)}${line.bucket.slice(1).toLowerCase()}`),
+            labels: lines.map(line => BUCKET_LABELS[line.bucket]),
             datasets: [
-                { label: 'Planned', data: lines.map(line => line.planned), backgroundColor: lines.map(line => `${bucketColor(line)}40`), borderColor: lines.map(bucketColor), borderWidth: 1.5, borderRadius: 4 },
-                { label: 'Actual', data: lines.map(line => line.actual), backgroundColor: lines.map(bucketColor), borderRadius: 4 },
+                { label: 'Planejado', data: lines.map(line => line.planned), backgroundColor: lines.map(line => `${bucketColor(line)}40`), borderColor: lines.map(bucketColor), borderWidth: 1.5, borderRadius: 4 },
+                { label: 'Realizado', data: lines.map(line => line.actual), backgroundColor: lines.map(bucketColor), borderRadius: 4 },
             ],
         },
         options: {
@@ -124,8 +126,8 @@ export function evolutionChart(canvas, evolution) {
         data: {
             labels: evolution.map(item => formatShortMonth(item.month)),
             datasets: [
-                { label: 'Income', data: evolution.map(item => item.income), borderColor: colors.income, backgroundColor: colors.income, tension: 0, pointRadius: 3 },
-                { label: 'Expenses', data: evolution.map(item => item.expenses), borderColor: colors.expense, backgroundColor: colors.expense, tension: 0, pointRadius: 3 },
+                { label: 'Receitas', data: evolution.map(item => item.income), borderColor: colors.income, backgroundColor: colors.income, tension: 0, pointRadius: 3 },
+                { label: 'Despesas', data: evolution.map(item => item.expenses), borderColor: colors.expense, backgroundColor: colors.expense, tension: 0, pointRadius: 3 },
             ],
         },
         options: {
