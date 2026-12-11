@@ -29,7 +29,7 @@ class CategoryIntegrationTest {
     void listsSeededIncome() throws Exception {
         mockMvc.perform(get("/api/categories").param("type", "INCOME"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$[*].name", hasItem("Salary")))
+                .andExpect(jsonPath("$[*].name", hasItem("Salário")))
                 .andExpect(jsonPath("$[0].budgetGroup").doesNotExist());
     }
 
